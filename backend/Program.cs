@@ -47,8 +47,14 @@ var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
-    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    DbInitializer.Initialize(context);
+    var services = scope.ServiceProvider;
+    var context = services.GetRequiredService<AppDbContext>();
+
+    // 1. Aplica migrações pendentes (o "dotnet ef database update")
+    context.Database.Migrate(); 
+
+    // 2. Popula os dados (seu DbInitializer)
+    DbInitializer.Initialize(context); 
 }
 
 

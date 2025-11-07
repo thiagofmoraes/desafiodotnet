@@ -1,5 +1,8 @@
-### 1. Executando o Backend (API)
+# Como rodar:
 
+## Com Visual Studio no Windows:
+
+### 1. Executando o Backend (API)
 
 **Pré-requisitos:**
 
@@ -52,3 +55,44 @@
 *Nota: Se as portas 3000 e 3001 estiverem ocupadas, o React irá sugerir uma nova porta (ex: 3002). Se isso acontecer, adicione a nova URL (ex: "http://localhost:3002") ao array "AllowedOrigins" no arquivo `backend/appsettings.Development.json` e reinicie o backend.*
 
 *Nota²: A URL da API é definida no arquivo `frontend/.env`. Se o seu backend (API) iniciar em uma porta diferente de `https://localhost:7245`, por favor, atualize este arquivo e reinicie o frontend.*
+
+
+## Como Executar (Com Docker)
+
+Este é o método recomendado, pois garante que o ambiente funcione em qualquer sistema operacional (Windows, macOS ou Linux).
+
+### Pré-requisito
+
+* **Docker Desktop** instalado e em execução.
+
+---
+
+### Executando
+
+1.  Clone o repositório.
+2.  Abra um terminal na **pasta raiz** do projeto (onde está o arquivo `docker-compose.yml`).
+3.  Execute o seguinte comando:
+
+    ```bash
+    docker-compose up --build
+    ```
+
+**O que este comando faz?**
+* `--build`: Constrói as imagens do frontend e do backend.
+* `up`: Sobe os três contêineres (SQL Server, Backend e Frontend) e os conecta.
+* O backend irá esperar o SQL Server, aplicar as migrações e popular o banco de dados automaticamente.
+
+### Como Acessar
+
+Após o build (pode demorar alguns minutos na primeira vez):
+
+* **Frontend (Aplicação):** [http://localhost:3000](http://localhost:3000)
+
+### Como Parar
+
+1.  Volte ao terminal onde o docker-compose está rodando.
+2.  Pressione `Ctrl+C`.
+3.  Para remover os contêineres e o volume de dados (limpeza total), rode:
+    ```bash
+    docker-compose down -v
+    ```
