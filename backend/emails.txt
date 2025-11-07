@@ -1,0 +1,15 @@
+=================================================
+            To: vendas@test.com
+            Subject: Lead Accepted: #6 - Jane Doe
+            Body:
+            "
+                    The bellow lead was marked as Accepted:
+
+                    ID: 6
+                    Customer: Jane Doe
+                    Descriptiom: Full house maintenance checkup
+                    Final Price:  $700.00 USD
+                    "
+            =================================================
+
+            

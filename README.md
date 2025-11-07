@@ -1,0 +1,54 @@
+### 1. Executando o Backend (API)
+
+
+**Pré-requisitos:**
+
+* **SDK do .NET 6** (a versão exata, `6.0.428`, está no `global.json`)
+* **SQL Server Express LocalDB** (geralmente instalado com o Visual Studio)
+
+
+1.  Navegue até a pasta do backend:
+    ```bash
+    cd backend
+    ```
+2.  Restaure as dependências do .NET (lê o `.csproj`):
+    ```bash
+    dotnet restore
+    ```
+3.  Execute as "Migrations" para criar seu banco de dados local (lê o `appsettings.json` para a connection string):
+    ```bash
+    dotnet ef database update
+    ```
+4.  Inicie a aplicação:
+    ```bash
+    dotnet run
+    ```
+
+### 2. Executando o Frontend
+
+**Pré-requisitos:**
+
+* **Node.js v24** ou superior (o projeto usa React 18).
+
+---
+
+1.  Abra *outro* terminal e navegue até a pasta do frontend:
+    ```bash
+    cd frontend
+    ```
+2.  Abra o .env.example e coloque a porta a ser utilizada pelo react, se necessário. Por padrão, deixe como 3000 (ver a primeira nota). Além disso, renomeie esse arquivo para .env apenas.
+
+3.  Restaure as dependências do Node (para ler o `package.json`):
+    ```bash
+    npm install
+    ```
+4.  Inicie a aplicação de desenvolvimento:
+    ```bash
+    npm start
+    ```
+5.  O frontend abrirá automaticamente no seu navegador, provavelmente em `http://localhost:3000`.
+
+
+*Nota: Se as portas 3000 e 3001 estiverem ocupadas, o React irá sugerir uma nova porta (ex: 3002). Se isso acontecer, adicione a nova URL (ex: "http://localhost:3002") ao array "AllowedOrigins" no arquivo `backend/appsettings.Development.json` e reinicie o backend.*
+
+*Nota²: A URL da API é definida no arquivo `frontend/.env`. Se o seu backend (API) iniciar em uma porta diferente de `https://localhost:7245`, por favor, atualize este arquivo e reinicie o frontend.*
