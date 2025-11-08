@@ -6,7 +6,7 @@
 
 **Pré-requisitos:**
 
-* **SDK do .NET 6** (a versão exata, `6.0.428`, está no `global.json`)
+* **SDK do .NET 6** (a versão exata, `6.0.428`, está no `global.json`) [**Link de Download Direto: .NET 6.0 SDK**](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)
 * **SQL Server Express LocalDB** (geralmente instalado com o Visual Studio)
 
 
@@ -22,7 +22,15 @@
     ```bash
     dotnet ef database update
     ```
-4.  Inicie a aplicação:
+    (**Se der erro nessa etapa tente instalar:**)
+    ```bash
+    dotnet tool install --global dotnet-ef --version 6.0.30
+    ```
+    E execute o código acima denovo.
+    
+    Também deve ser possível baixar via interface do Visual Studio.
+    
+5.  Inicie a aplicação:
     ```bash
     dotnet run
     ```
@@ -39,7 +47,7 @@
     ```bash
     cd frontend
     ```
-2.  Abra o .env.example e coloque a porta a ser utilizada pelo react, se necessário. Por padrão, deixe como 3000 (ver a primeira nota). Além disso, renomeie esse arquivo para .env apenas.
+2.  Abra o .env.example e coloque a porta a ser utilizada pelo react, se necessário. Por padrão, deixe como 3000 (ver a primeira nota abaixo). Além disso, renomeie esse arquivo para .env apenas.
 
 3.  Restaure as dependências do Node (para ler o `package.json`):
     ```bash
