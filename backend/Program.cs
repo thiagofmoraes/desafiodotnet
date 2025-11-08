@@ -5,7 +5,12 @@ using backend.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var AllowMyFrontEnd = "_AllowMyFrontEnd";
+var connStr = builder.Configuration.GetConnectionString("DefaultConnection");
+var dbPassword = Environment.GetEnvironmentVariable("DB_PASSWORD") ?? "SenhaPadrao";
+connStr = connStr.Replace("${DB_PASSWORD}", dbPassword);
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(connStr));
 
 var allowedOrigins = builder.Configuration
     .GetSection("CorsSettings:AllowedOrigins")
@@ -15,14 +20,11 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("_AllowMyFrontEnd", policy =>
     {
-        policy.AllowAnyOrigin()
+        policy.WithOrigins(allowedOrigins)
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
 });
-
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped<ILeadService, LeadService>();
 builder.Services.AddScoped<ICustomerService, CustomerService>();
@@ -49,7 +51,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseCors(AllowMyFrontEnd);
-app.UseAuthorization();
+app.UseCors("_AllowMyFrontEnd");
 app.MapControllers();
+
 app.Run();

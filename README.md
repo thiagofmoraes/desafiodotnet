@@ -1,106 +1,131 @@
-# Como rodar:
+# 🚀 Como Executar o Projeto
 
-## Com Visual Studio no Windows:
+Este guia detalha os passos necessários para configurar e executar os projetos **Backend (.NET/Entity Framework Core)** e **Frontend (React/npm)**.
 
-### 1. Executando o Backend (API)
+---
 
-**Pré-requisitos:**
+## 💻 1. Configuração e Execução do Backend (.NET)
 
-* **SDK do .NET 6** (a versão exata, `6.0.428`, está no `global.json`) [**Link de Download Direto: .NET 6.0 SDK**](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)
-* **SQL Server Express LocalDB** (geralmente instalado com o Visual Studio)
+O backend utiliza o **Entity Framework Core (EF Core)** para gerenciamento do banco de dados (SQL Server) e requer uma variável de ambiente para a senha.
 
+### A. Navegação e Restauração de Pacotes
 
 1.  Navegue até a pasta do backend:
+
     ```bash
     cd backend
     ```
-2.  Restaure as dependências do .NET (lê o `.csproj`):
+
+2.  Restaure os pacotes NuGet necessários:
+
     ```bash
     dotnet restore
     ```
-3.  Execute as "Migrations" para criar seu banco de dados local (lê o `appsettings.json` para a connection string):
+
+### B. Configuração da String de Conexão (Modificação Necessária)
+
+Antes de executar as migrações, você deve **modificar a string de conexão** no seu arquivo `appsettings.json` ou `appsettings.Development.json` para refletir corretamente o endereço e a instância do seu SQL Server, **mantendo a variável de ambiente para a senha** (`Password=${DB_PASSWORD}`).
+
+**Exemplo de String (Se estiver usando SQL Server Express/Standard):**
+
+```json
+"DefaultConnection": "Server=localhost,1433;Database=LeadManager;User Id=sa;Password=${DB_PASSWORD};TrustServerCertificate=True;"
+```
+
+**Exemplo de String (Se estiver usando SQL Server LocalDB):**
+
+```json
+"DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=LeadManager;Trusted_Connection=True;MultipleActiveResultSets=true"
+```
+
+### C. Configuração da Variável de Ambiente e Migração do Banco de Dados
+
+1.  Defina a variável de ambiente para a senha do banco de dados.
+
+    🚨 **ATENÇÃO:** A senha fornecida aqui **deve ser a senha do usuário `sa` (Super Administrador) da sua instância instalada do SQL Server.**
+
+    ```bash
+    $Env:DB_PASSWORD="SenhaForte123" 
+    ```
+
+2.  Verifique se a variável foi definida:
+
+    ```bash
+    echo $Env:DB_PASSWORD
+    ```
+
+3.  Execute as migrações e atualize o banco de dados:
+
     ```bash
     dotnet ef database update
     ```
-    (**Se der erro nessa etapa tente instalar:**)
-    ```bash
-    dotnet tool install --global dotnet-ef --version 6.0.30
-    ```
-    E execute o código acima denovo.
-    
-    Também deve ser possível baixar via interface do Visual Studio.
-    
-5.  Inicie a aplicação:
-    ```bash
-    dotnet run
-    ```
 
-### 2. Executando o Frontend
+### D. Execução do Backend
 
-**Pré-requisitos:**
+Após a migração, inicie a aplicação:
 
-* **Node.js v24** ou superior (o projeto usa React 18).
+```bash
+dotnet run
+```
+
+### E. Camada de testes
+Para executar os testes unitários do backend, utilize o seguinte comando (a partir da raiz):
+```bash
+cd backend.Tests
+```
+
+```bash
+dotnet test
+```
 
 ---
 
-1.  Abra *outro* terminal e navegue até a pasta do frontend:
-    ```bash
-    cd frontend
-    ```
-2.  Abra o .env.example e coloque a porta a ser utilizada pelo backend, se necessário. Por padrão, deixe como 5231 (ver a primeira nota abaixo). Além disso, renomeie esse arquivo para .env apenas.
+## 🖥️ 2. Execução do Frontend (React)
 
-3.  Restaure as dependências do Node (para ler o `package.json`):
+1.  Navegue até a pasta do frontend:
+
+    ```bash
+    cd ../frontend
+    ```
+
+2.  Instale todas as dependências do Node.js:
+
     ```bash
     npm install
     ```
-4.  Inicie a aplicação de desenvolvimento:
+
+    *Aguarde a conclusão da instalação.*
+
+3.  **Configure as Variáveis de Ambiente:**
+    * Renomeie o arquivo `.env.example` para `.env`.
+    * No arquivo `.env`, **confira e ajuste o endereço da API backend** se for diferente de `http://localhost:5231`.
+
+4.  Inicie o servidor de desenvolvimento:
+
     ```bash
     npm start
     ```
-5.  O frontend abrirá automaticamente no seu navegador, provavelmente em `http://localhost:3000`.
-
-
-*Nota: Se as portas 3000 e 3001 estiverem ocupadas, o React irá sugerir uma nova porta (ex: 3002). Se isso acontecer, adicione a nova URL (ex: "http://localhost:3002") ao array "AllowedOrigins" no arquivo `backend/appsettings.Development.json` e reinicie o backend.*
-
-*Nota²: A URL da API é definida no arquivo `frontend/.env`. Se o seu backend (API) iniciar em uma porta diferente de `http://localhost:5231`, por favor, atualize este arquivo e reinicie o frontend. Deve-se usar http para evitar problemas na execução.*
-
-
-## Como Executar (Com Docker)
-
-Este é o método recomendado, pois garante que o ambiente funcione em qualquer sistema operacional (Windows, macOS ou Linux).
-
-### Pré-requisito
-
-* **Docker Desktop** instalado e em execução.
 
 ---
 
-### Executando
+## ⚠️ Solução de Problemas: Erro de Conexão SQL Server (Erro 10061)
 
-1.  Clone o repositório.
-2.  Abra um terminal na **pasta raiz** do projeto (onde está o arquivo `docker-compose.yml`).
-3.  Execute o seguinte comando:
+Ao executar `dotnet ef database update`, pode ocorrer o erro **"Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente." (Error Number: 10061)**.
 
-    ```bash
-    docker-compose up --build
-    ```
+Este erro indica que o serviço SQL Server está rodando, mas **não está escutando conexões via TCP/IP na porta especificada** (como a 1433).
 
-**O que este comando faz?**
-* `--build`: Constrói as imagens do frontend e do backend.
-* `up`: Sobe os três contêineres (SQL Server, Backend e Frontend) e os conecta.
-* O backend irá esperar o SQL Server, aplicar as migrações e popular o banco de dados automaticamente.
+### Solução
 
-### Como Acessar
+1.  **Verifique o Status do Serviço:**
+    * Abra o **Gerenciador de Configuração do SQL Server** (SQL Server Configuration Manager).
+    * Em **Serviços do SQL Server**, certifique-se de que o serviço **SQL Server (SUA_INSTANCIA)** está **Em Execução**.
 
-Após o build (pode demorar alguns minutos na primeira vez):
+2.  **Habilite o TCP/IP:**
+    * Em **Configuração de Rede do SQL Server** $\rightarrow$ **Protocolos para SUA_INSTANCIA**, verifique se o protocolo **TCP/IP** está **Habilitado**.
 
-* **Frontend (Aplicação):** [http://localhost:3000](http://localhost:3000)
+3.  **Configure a Porta (se necessário):**
+    * Clique duas vezes em **TCP/IP**, vá para a aba **Endereços IP**.
+    * Na seção **IPAll**, defina o campo **Porta TCP** como **1433** (se for o caso) ou a porta que você está usando.
 
-### Como Parar
-
-1.  Volte ao terminal onde o docker-compose está rodando.
-2.  Pressione `Ctrl+C`.
-3.  Para remover os contêineres e o volume de dados (limpeza total), rode:
-    ```bash
-    docker-compose down -v
-    ```
+4.  **Reinicie o Serviço:**
+    * É **obrigatório reiniciar o serviço SQL Server** após qualquer alteração nos protocolos ou portas.

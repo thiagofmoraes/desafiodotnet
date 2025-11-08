@@ -12,4 +12,18 @@
                     "
             =================================================
 
+            =================================================
+            To: vendas@test.com
+            Subject: Lead Accepted: #1 - Leo Huxley
+            Body:
+            "
+                    The bellow lead was marked as Accepted:
+
+                    ID: 1
+                    Customer: Leo Huxley
+                    Descriptiom: Leaking pipe under kitchen sink, needs urgent fix
+                    Final Price:  $180,00 USD
+                    "
+            =================================================
+
             
