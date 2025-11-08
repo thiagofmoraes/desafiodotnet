@@ -65,7 +65,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection();
 
 app.UseCors(AllowMyFrontEnd);
 
@@ -74,3 +74,4 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
