@@ -47,7 +47,7 @@
     ```bash
     cd frontend
     ```
-2.  Abra o .env.example e coloque a porta a ser utilizada pelo react, se necessário. Por padrão, deixe como 3000 (ver a primeira nota abaixo). Além disso, renomeie esse arquivo para .env apenas.
+2.  Abra o .env.example e coloque a porta a ser utilizada pelo backend, se necessário. Por padrão, deixe como 7245 (ver a primeira nota abaixo). Além disso, renomeie esse arquivo para .env apenas.
 
 3.  Restaure as dependências do Node (para ler o `package.json`):
     ```bash
