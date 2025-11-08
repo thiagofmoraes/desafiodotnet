@@ -47,7 +47,7 @@
     ```bash
     cd frontend
     ```
-2.  Abra o .env.example e coloque a porta a ser utilizada pelo backend, se necessário. Por padrão, deixe como 7245 (ver a primeira nota abaixo). Além disso, renomeie esse arquivo para .env apenas.
+2.  Abra o .env.example e coloque a porta a ser utilizada pelo backend, se necessário. Por padrão, deixe como 5231 (ver a primeira nota abaixo). Além disso, renomeie esse arquivo para .env apenas.
 
 3.  Restaure as dependências do Node (para ler o `package.json`):
     ```bash
@@ -62,7 +62,7 @@
 
 *Nota: Se as portas 3000 e 3001 estiverem ocupadas, o React irá sugerir uma nova porta (ex: 3002). Se isso acontecer, adicione a nova URL (ex: "http://localhost:3002") ao array "AllowedOrigins" no arquivo `backend/appsettings.Development.json` e reinicie o backend.*
 
-*Nota²: A URL da API é definida no arquivo `frontend/.env`. Se o seu backend (API) iniciar em uma porta diferente de `https://localhost:7245`, por favor, atualize este arquivo e reinicie o frontend.*
+*Nota²: A URL da API é definida no arquivo `frontend/.env`. Se o seu backend (API) iniciar em uma porta diferente de `http://localhost:5231`, por favor, atualize este arquivo e reinicie o frontend. Deve-se usar http para evitar problemas na execução.*
 
 
 ## Como Executar (Com Docker)
