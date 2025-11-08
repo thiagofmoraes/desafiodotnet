@@ -1,40 +1,41 @@
-version: '3.8'
-
 services:
-
   db:
-    image: mcr.microsoft.com/mssql/server:2019-latest
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    container_name: leadmanager-db
     ports:
       - "1433:1433"
     environment:
       ACCEPT_EULA: "Y"
-      
-      SA_PASSWORD: "Your_!_Strong_Password123" 
+      SA_PASSWORD: "Your_!_Strong_Password123"
     volumes:
       - sql-server-data:/var/opt/mssql
-
+    healthcheck:
+      test: [ "CMD-SHELL", "/opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P \"$${SA_PASSWORD}\" -Q \"SELECT 1\" || exit 1" ]
+      interval: 10s
+      timeout: 3s
+      retries: 20
+      start_period: 20s
 
   backend:
     build:
       context: .
       dockerfile: backend/Dockerfile
+    container_name: leadmanager-backend
     ports:
       - "8080:80"
     depends_on:
-      - db 
+      db:
+        condition: service_healthy
     environment:
-
-      ConnectionStrings__DefaultConnection: "Server=db,1433;Database=PlataformaFreelaDB;User=sa;Password=Your_!_Strong_Password123;TrustServerCertificate=True;"
-
-      CorsSettings__AllowedOrigins__0: "http://localhost:3000"
+      ConnectionStrings__DefaultConnection: "Server=db,1433;Database=LeadManager;User=sa;Password=Your_!_Strong_Password123;TrustServerCertificate=True;"
       ASPNETCORE_URLS: "http://+:80"
 
   frontend:
     build:
-      context: .
-      dockerfile: frontend/Dockerfile
-      args:
-        REACT_APP_API_BASE_URL: "http://localhost:8080"
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: leadmanager-frontend
     ports:
       - "3000:80"
     depends_on:
